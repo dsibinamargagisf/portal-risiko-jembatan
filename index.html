@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Nasional - Identifikasi Risiko Jembatan 2026</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a', 950: '#0f172a' },
+                        darkglass: 'rgba(15, 23, 42, 0.85)',
+                        lightglass: 'rgba(255, 255, 255, 0.90)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+        .glass {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gray-100 text-gray-800 dark:bg-brand-950 dark:text-gray-200 transition-colors duration-300 bg-grid relative selection:bg-brand-500 selection:text-white">
+
+    <!-- Efek Cahaya Background -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glass bg-lightglass dark:bg-darkglass border-b border-gray-200/50 dark:border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-blue-400 flex items-center justify-center text-white shadow-lg shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold tracking-tight text-sm sm:text-base text-gray-900 dark:text-white leading-tight uppercase">
+                        Identifikasi Risiko Jembatan
+                    </h1>
+                    <p class="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 font-medium">
+                        Bina Marga • Portal Dashboard Nasional 2026
+                    </p>
+                </div>
+            </div>
+
+            <button id="themeToggle" class="p-2.5 rounded-xl bg-gray-200/70 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:text-brand-500 transition-colors" title="Ganti Tema">
+                <svg id="icon-dark" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                </svg>
+                <svg id="icon-light" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
+
+        <!-- Hero Section -->
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 mb-3">
+                <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                Pilih Wilayah Pemantauan
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-3">
+                Dashboard Risiko per Provinsi
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                Akses peta interaktif, analitik multi-risiko bencana, tabel atribut survei lapangan, serta dokumentasi visual jembatan di seluruh Indonesia.
+            </p>
+        </div>
+
+        <!-- Bar Pencarian & Filter Pulau -->
+        <div class="glass bg-lightglass dark:bg-darkglass p-4 rounded-2xl mb-8 flex flex-col md:flex-row gap-3 items-center justify-between">
+            <div class="relative w-full md:w-80">
+                <svg class="w-4 h-4 absolute left-3.5 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Cari nama provinsi..."
+                    class="w-full pl-10 pr-4 py-2 bg-gray-100/80 dark:bg-gray-900/60 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs sm:text-sm text-gray-800 dark:text-gray-200 transition-all">
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 justify-center md:justify-end" id="regionFilters">
+                <!-- Tombol filter di-generate via JS -->
+            </div>
+        </div>
+
+        <!-- Grid Kartu Provinsi -->
+        <div id="provinceGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <!-- Kartu provinsi di-generate via JS -->
+        </div>
+
+        <!-- Pesan Jika Tidak Ditemukan -->
+        <div id="emptyState" class="hidden text-center py-16">
+            <p class="text-sm font-bold text-gray-500 dark:text-gray-400">Provinsi yang dicari tidak ditemukan.</p>
+        </div>
+
+    </main>
+
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-[11px] text-gray-500 dark:text-gray-500 relative z-10">
+        &copy; 2026 Direktorat Bina Marga — Sistem Monitoring Risiko Jembatan Nasional
+    </footer>
+
+    <script>
+        // ============================================================
+        // DAFTAR PROVINSI & LINK FILE
+        // Sesuaikan "file" dengan nama file HTML di dalam folder pages/
+        // Jika belum selesai dibuat, set ready: true
+        // ============================================================
+        const provinces = [
+            // Sumatera
+            { name: "Aceh", region: "Sumatera", file: "pages/risikojembatan_aceh.html", ready: true },
+            { name: "Sumatera Utara", region: "Sumatera", file: "pages/risikojembatan_sumatera-utara.html", ready: true },
+            { name: "Sumatera Barat", region: "Sumatera", file: "pages/risikojembatan_sumatera-barat.html", ready: true },
+            { name: "Riau", region: "Sumatera", file: "pages/risikojembatan_riau.html", ready: true },
+            { name: "Jambi", region: "Sumatera", file: "pages/risikojembatan_jambi.html", ready: true },
+            { name: "Sumatera Selatan", region: "Sumatera", file: "pages/risikojembatan_sumatera-selatan.html", ready: false },
+            { name: "Bengkulu", region: "Sumatera", file: "pages/risikojembatan_bengkulu.html", ready: true },
+            { name: "Lampung", region: "Sumatera", file: "pages/risikojembatan_lampung.html", ready: true },
+            { name: "Kep. Bangka Belitung", region: "Sumatera", file: "pages/risikojembatan_kepulauan-bangka-belitung.html", ready: true },
+            { name: "Kepulauan Riau", region: "Sumatera", file: "pages/risikojembatan_kepualauan-riau.html", ready: true },
+
+            // Jawa & Bali
+            // { name: "DKI Jakarta", region: "Jawa & Bali", file: "pages/risikojembatan_jakarta.html", ready: true },
+            { name: "Jawa Barat", region: "Jawa & Bali", file: "pages/risikojembatan_jabar.html", ready: true },
+            { name: "Jawa Tengah", region: "Jawa & Bali", file: "pages/risikojembatan_jawa-tengah.html", ready: true },
+            { name: "DI Yogyakarta", region: "Jawa & Bali", file: "pages/risikojembatan_di-yogyakarta.html", ready: true },
+            { name: "Jawa Timur", region: "Jawa & Bali", file: "pages/risikojembatan_jawa-timur.html", ready: true },
+            { name: "Banten", region: "Jawa & Bali", file: "pages/risikojembatan_banten.html", ready: true },
+            { name: "Bali", region: "Jawa & Bali", file: "pages/risikojembatan_bali.html", ready: true },
+
+            // Kalimantan
+            { name: "Kalimantan Barat", region: "Kalimantan", file: "pages/risikojembatan_kalimantan-barat.html", ready: true },
+            { name: "Kalimantan Tengah", region: "Kalimantan", file: "pages/risikojembatan_kalimantan-tengah.html", ready: true },
+            { name: "Kalimantan Selatan", region: "Kalimantan", file: "pages/risikojembatan_kalimantan-selatan.html", ready: true },
+            { name: "Kalimantan Timur", region: "Kalimantan", file: "pages/risikojembatan_kalimantan-timur.html", ready: true },
+            { name: "Kalimantan Utara", region: "Kalimantan", file: "pages/risikojembatan_kalimantan-utara.html", ready: true },
+
+            // Sulawesi
+            { name: "Sulawesi Utara", region: "Sulawesi", file: "pages/risikojembatan_sulawesi-utara.html", ready: true },
+            { name: "Sulawesi Tengah", region: "Sulawesi", file: "pages/risikojembatan_sulawesi-tengah.html", ready: true },
+            { name: "Sulawesi Selatan", region: "Sulawesi", file: "pages/risikojembatan_sulawesi-selatan.html", ready: true },
+            { name: "Sulawesi Tenggara", region: "Sulawesi", file: "pages/risikojembatan_sulawesi-tenggara.html", ready: true },
+            { name: "Gorontalo", region: "Sulawesi", file: "pages/risikojembatan_gorontalo.html", ready: true },
+            { name: "Sulawesi Barat", region: "Sulawesi", file: "pages/risikojembatan_sulawesi-barat.html", ready: true },
+
+            // Nusa Tenggara, Maluku & Papua
+            { name: "Nusa Tenggara Barat", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_nusa-tenggara-barat.html", ready: true },
+            { name: "Nusa Tenggara Timur", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_nusa-tenggara-timur.html", ready: true },
+            { name: "Maluku", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_maluku.html", ready: true },
+            { name: "Maluku Utara", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_maluku-utara.html", ready: true },
+            { name: "Papua", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_papua.html", ready: true },
+            { name: "Papua Tengah", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_papua-tengah.html", ready: true },
+            { name: "Papua Pegunungan", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_papua-pegunungan.html", ready: true },
+            { name: "Papua Selatan", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_papua-selatan.html", ready: true },
+            { name: "Papua Barat", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_papua-barat.html", ready: true },
+            { name: "Papua Barat Daya", region: "NTB/NTT/Maluku & Papua", file: "pages/risikojembatan_papua-barat-daya.html", ready: true },
+        ];
+
+        const regions = ["Semua", "Sumatera", "Jawa & Bali", "Kalimantan", "Sulawesi", "NTB/NTT/Maluku & Papua"];
+        let activeRegion = "Semua";
+
+        const grid = document.getElementById('provinceGrid');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const regionFilters = document.getElementById('regionFilters');
+
+        function renderRegionButtons() {
+            regionFilters.innerHTML = regions.map(r => {
+                const isActive = r === activeRegion;
+                return `
+                    <button onclick="setRegion('${r}')"
+                        class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all ${
+                            isActive 
+                            ? 'bg-brand-600 text-white shadow-md shadow-brand-500/20' 
+                            : 'bg-gray-200/70 dark:bg-gray-800/70 text-gray-600 dark:text-gray-400 hover:bg-gray-300 dark:hover:bg-gray-700'
+                        }">
+                        ${r}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setRegion(region) {
+            activeRegion = region;
+            renderRegionButtons();
+            renderProvinces();
+        }
+
+        function renderProvinces() {
+            const q = searchInput.value.toLowerCase().trim();
+            const filtered = provinces.filter(p => {
+                const matchRegion = activeRegion === "Semua" || p.region === activeRegion;
+                const matchName = p.name.toLowerCase().includes(q) || p.region.toLowerCase().includes(q);
+                return matchRegion && matchName;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                if (p.ready) {
+                    return `
+                        <a href="${p.file}" class="group glass bg-lightglass dark:bg-darkglass p-4 rounded-2xl hover:border-brand-500/50 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">${p.region}</span>
+                                    <h3 class="text-sm sm:text-base font-extrabold text-gray-900 dark:text-white group-hover:text-brand-500 transition-colors mt-0.5">${p.name}</h3>
+                                </div>
+                                <span class="px-2 py-0.5 text-[9px] font-bold rounded-full bg-green-500/15 text-green-600 dark:text-green-400 border border-green-500/20">
+                                    Aktif
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-gray-200/50 dark:border-gray-700/50 text-[11px] font-semibold text-gray-500 dark:text-gray-400 group-hover:text-brand-500">
+                                <span>Buka Dashboard</span>
+                                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                </svg>
+                            </div>
+                        </a>
+                    `;
+                } else {
+                    return `
+                        <div class="glass bg-lightglass/50 dark:bg-darkglass/40 p-4 rounded-2xl opacity-60 flex flex-col justify-between gap-3 cursor-not-allowed">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">${p.region}</span>
+                                    <h3 class="text-sm sm:text-base font-bold text-gray-600 dark:text-gray-300 mt-0.5">${p.name}</h3>
+                                </div>
+                                <span class="px-2 py-0.5 text-[9px] font-bold rounded-full bg-gray-500/15 text-gray-500 dark:text-gray-400 border border-gray-500/20">
+                                    Segera
+                                </span>
+                            </div>
+                            <div class="pt-2 border-t border-gray-200/30 dark:border-gray-700/30 text-[11px] text-gray-400">
+                                Belum tersedia
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        searchInput.addEventListener('input', renderProvinces);
+
+        // Dark / Light Mode Toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('icon-light').classList.toggle('hidden');
+            document.getElementById('icon-dark').classList.toggle('hidden');
+        });
+
+        renderRegionButtons();
+        renderProvinces();
+    </script>
+</body>
+
+</html>
